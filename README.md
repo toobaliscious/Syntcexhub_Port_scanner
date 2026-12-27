@@ -1,86 +1,53 @@
-# 🔍 Advanced TCP Port Scanner
+# Advanced TCP Port Scanner
 
-A professional Python-based port scanner designed to identify open and closed ports on a target system.  
-This tool simulates real-world reconnaissance techniques used in cybersecurity and SOC environments.
+A multi-threaded Python TCP port scanner with CLI and interactive modes, service banner grabbing, and structured report logging for authorized network auditing and SOC practice.
 
----
+## Features
 
-## 🚀 Features
+- Multi-threaded TCP port scanning using Python `socket` and `threading`
+- CLI mode (`argparse`) and interactive prompt mode
+- Basic TCP banner grabbing to identify exposed services
+- Configurable per-port timeout and error handling
+- Color-coded terminal output (`colorama`) and report export to `scan_results.txt`
 
-- 🔹 Multi-threaded scanning for faster performance  
-- 🔹 CLI (Command-Line Interface) support  
-- 🔹 Interactive mode for user-friendly execution  
-- 🔹 Banner grabbing to identify running services  
-- 🔹 Timeout handling for reliable scanning  
-- 🔹 Exception handling for robustness  
-- 🔹 Logs results to a file (`scan_results.txt`)  
-- 🔹 Clean and structured output  
+## Installation
 
----
+```bash
+git clone https://github.com/toobaliscious/Syntcexhub_Port_scanner.git
+cd Syntcexhub_Port_scanner
+pip install -r requirements.txt
+```
 
-## 🧠 Key Concepts Used
+## Usage
 
-- Socket Programming  
-- Networking fundamentals (TCP connections, ports)  
-- Multi-threading  
-- Command-line argument parsing (`argparse`)  
-- Error and exception handling  
-- File handling in Python  
+### CLI Mode
 
----
+```bash
+python port_scanner.py <target_ip> <start_port> <end_port> [--timeout SECONDS]
+```
 
-▶️ Usage
+Example (loopback test):
 
-
-🔹 CLI Mode
-python port_scanner.py <target_ip> <start_port> <end_port>
-
-Example:
-
-python port_scanner.py 127.0.0.1 20 100
-
-With timeout:
-
+```bash
 python port_scanner.py 127.0.0.1 20 100 --timeout 1
-🔹 Interactive Mode
+```
 
-Run without arguments:
+### Interactive Mode
 
+```bash
 python port_scanner.py
+```
 
-Then enter:
+Enter the target IP, start port, and end port when prompted. Scan output is saved to `scan_results.txt` in the current working directory.
 
-Target IP
-Start Port
-End Port
+## Sample Output
 
-📂 Output
-
-Results are displayed in the terminal with color-coded output
-All scan results are saved automatically in:
-scan_results.txt
-
-📊 Sample Output
-
+```text
 [OPEN] Port 22 | SSH-2.0-OpenSSH
 [CLOSED] Port 80
 [OPEN] Port 443 | No banner
+```
 
-🎯 Use Cases
-Network reconnaissance
-Security auditing
-SOC Analyst practice
-Learning TCP/IP and socket programming
-Identifying exposed services
+## Ethical Use Disclaimer
 
-⚠️ Disclaimer
-
-This tool is intended for educational and ethical use only.
-Do not scan systems or networks without proper authorization.
-
-## 📦 Requirements
-
-Install dependencies using:
-
-```bash
-pip install -r requirements.txt
+This tool is strictly intended for educational use and authorized security testing. Never scan hosts or networks without explicit permission.

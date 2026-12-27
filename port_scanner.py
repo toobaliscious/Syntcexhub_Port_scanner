@@ -114,7 +114,7 @@ print(Fore.RED + f"Closed Ports: {len(closed_ports)}")
 # -------------------------------
 # Save results to file
 # -------------------------------
-filepath = r"C:\Syncexhub\scan_results.txt"
+filepath = "scan_results.txt"
 
 with open(filepath, "w", encoding="utf-8") as file:
     file.write("===== PORT SCAN REPORT =====\n\n")
